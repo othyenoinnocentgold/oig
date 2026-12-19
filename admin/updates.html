@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#f6f4ea">
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml"><title>Manage updates — OTHYENO INNOCENT GOLD</title>
+    <link rel="stylesheet" href="../assets/css/main.css"><link rel="stylesheet" href="../assets/css/admin.css">
+    <script type="module" src="../assets/js/admin/updates.js"></script>
+  </head>
+  <body class="admin-body" data-site-root="../">
+    <a class="skip-link" href="#admin-main">Skip to content</a>
+    <header class="admin-topbar"><a class="brand" href="../index.html"><span class="brand-mark"><span class="brand-mark-full">OIG</span>    <span class="brand-mark-mobile">OIG</span></span><span><span class="brand-full">OTHYENO <span class="brand-dot">INNOCENT GOLD</span></span><span class="brand-mobile">OTHYENO IG</span></span></a><a href="../index.html" class="admin-view-site">View site</a></header>
+    <div class="admin-layout" hidden>
+      <aside class="admin-sidebar" aria-label="Admin navigation"><p class="eyebrow">Workspace</p><nav><a href="./projects.html">Projects</a><a href="./updates.html" aria-current="page">Updates</a><a href="./messages.html">Messages</a></nav><button class="text-button" type="button" data-sign-out>Sign out</button></aside>
+      <main class="admin-main" id="admin-main">
+        <div class="admin-heading"><div><p class="eyebrow">Content management</p><h1>Studio <em>updates.</em></h1></div><a class="button button-dark" href="../updates.html">Public updates</a></div>
+        <p class="admin-status" data-admin-status role="status" aria-live="polite"></p>
+        <div class="admin-columns">
+          <section class="admin-panel"><div class="panel-heading"><h2 id="update-form-heading">Write an update</h2><button class="text-button" type="button" id="update-reset">Clear form</button></div>
+            <form id="update-form">
+              <input type="hidden" name="id">
+              <div class="form-row"><label for="update-title">Title</label><input id="update-title" name="title" maxlength="160" required></div>
+              <div class="form-row"><label for="update-slug">URL slug</label><input id="update-slug" name="slug" maxlength="160" pattern="[a-z0-9]+(-[a-z0-9]+)*" required><small>Lowercase letters, numbers, and hyphens.</small></div>
+              <div class="form-row"><label for="update-summary">Short summary</label><textarea id="update-summary" name="summary" rows="3" maxlength="400"></textarea></div>
+              <div class="form-row"><label for="update-content">Update content</label><textarea id="update-content" name="content" rows="8" maxlength="20000"></textarea><small>Plain text; blank lines become paragraphs.</small></div>
+              <div class="form-row"><label for="update-images">Images (up to 3; 5 MB max each)</label><input id="update-images" name="images" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple><small>Choose up to 3 images. New files replace the current images when editing.</small><div class="image-preview" data-image-preview hidden></div></div>
+              <label class="check-row"><input type="checkbox" name="published"> Publish this update</label>
+              <button class="button button-dark" type="submit">Save update</button>
+            </form>
+          </section>
+          <section class="admin-panel"><div class="panel-heading"><h2>All updates</h2><span class="result-count" id="admin-update-count"></span></div><div class="admin-item-list" id="admin-update-list"><p class="content-state">Loading updates…</p></div></section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

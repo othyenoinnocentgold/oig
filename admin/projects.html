@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#f6f4ea">
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml"><title>Manage projects — OTHYENO INNOCENT GOLD</title>
+    <link rel="stylesheet" href="../assets/css/main.css"><link rel="stylesheet" href="../assets/css/admin.css">
+    <script type="module" src="../assets/js/admin/projects.js"></script>
+  </head>
+  <body class="admin-body" data-site-root="../">
+    <a class="skip-link" href="#admin-main">Skip to content</a>
+    <header class="admin-topbar"><a class="brand" href="../index.html"><span class="brand-mark"><span class="brand-mark-full">OIG</span>    <span class="brand-mark-mobile">OIG</span></span><span><span class="brand-full">OTHYENO <span class="brand-dot">INNOCENT GOLD</span></span><span class="brand-mobile">OTHYENO IG</span></span></a><a href="../index.html" class="admin-view-site">View site</a></header>
+    <div class="admin-layout" hidden>
+      <aside class="admin-sidebar" aria-label="Admin navigation"><p class="eyebrow">Workspace</p><nav><a href="./projects.html" aria-current="page">Projects</a><a href="./updates.html">Updates</a><a href="./messages.html">Messages</a></nav><button class="text-button" type="button" data-sign-out>Sign out</button></aside>
+      <main class="admin-main" id="admin-main">
+        <div class="admin-heading"><div><p class="eyebrow">Content management</p><h1>Your <em>projects.</em></h1></div><a class="button button-dark" href="../projects.html">Public portfolio</a></div>
+        <p class="admin-status" data-admin-status role="status" aria-live="polite"></p>
+        <div class="admin-columns">
+          <section class="admin-panel"><div class="panel-heading"><h2 id="project-form-heading">Add a project</h2><button class="text-button" type="button" id="project-reset">Clear form</button></div>
+            <form id="project-form">
+              <input type="hidden" name="id">
+              <div class="form-row"><label for="project-title">Title</label><input id="project-title" name="title" maxlength="120" required></div>
+              <div class="form-row"><label for="project-slug">URL slug</label><input id="project-slug" name="slug" maxlength="120" pattern="[a-z0-9]+(-[a-z0-9]+)*" required><small>Lowercase letters, numbers, and hyphens.</small></div>
+              <div class="form-row"><label for="project-summary">Short summary</label><textarea id="project-summary" name="summary" rows="3" maxlength="300"></textarea></div>
+              <div class="form-row"><label for="project-description">Project details</label><textarea id="project-description" name="description" rows="6" maxlength="12000"></textarea></div>
+              <div class="form-row"><label for="project-category">Category</label><input id="project-category" name="category" maxlength="80"></div>
+              <div class="form-row"><label for="project-url">Project link (optional)</label><input id="project-url" name="project_url" type="url" placeholder="https://"></div>
+              <div class="form-row"><label for="project-images">Images (up to 3; 5 MB max each)</label><input id="project-images" name="images" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple><small>Choose up to 3 images. New files replace the current images when editing.</small><div class="image-preview" data-image-preview hidden></div></div>
+              <label class="check-row"><input type="checkbox" name="published"> Publish this project</label>
+              <button class="button button-dark" type="submit">Save project</button>
+            </form>
+          </section>
+          <section class="admin-panel"><div class="panel-heading"><h2>All projects</h2><span class="result-count" id="admin-project-count"></span></div><div class="admin-item-list" id="admin-project-list"><p class="content-state">Loading projects…</p></div></section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
