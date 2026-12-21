@@ -86,6 +86,8 @@ export function createUpdateRow(update) {
   link.className = 'update-row';
   link.href = `${getSiteRoot()}update.html?slug=${encodeURIComponent(update.slug)}`;
 
+  const imageArea = document.createElement('div');
+  imageArea.className = 'update-row-image-area';
   const images = getImages(update);
   if (images.length) {
     const image = document.createElement('img');
@@ -93,9 +95,10 @@ export function createUpdateRow(update) {
     image.src = images[0].imageUrl;
     image.alt = update.title ? `Cover image for ${update.title}` : 'Update cover image';
     image.loading = 'lazy';
+    imageArea.append(image);
     link.classList.add('has-image');
-    link.append(image);
   }
+  link.append(imageArea);
 
   const date = document.createElement('time');
   date.className = 'update-date';
